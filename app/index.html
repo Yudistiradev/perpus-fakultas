@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>ADMIN DASHBOARD - UDB 2025</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET CSS BIAR GAK TABRAKAN */
+        body { margin: 0; padding: 0; background-color: #F1F5F9 !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+        
+        /* 1. SIDEBAR (STRUKTUR PDF POINT 5) */
+        .sidebar {
+            width: 260px; height: 100vh; background: #1e3a8a !important; /* Biru UDB */
+            position: fixed; top: 0; left: 0; padding: 25px; color: white; z-index: 999;
+            display: flex; flex-direction: column;
+        }
+        .brand { font-size: 20px; font-weight: 800; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; color: white; text-decoration: none; }
+        .menu-link {
+            display: flex; align-items: center; gap: 12px; padding: 12px 15px;
+            color: rgba(255,255,255,0.7); text-decoration: none; border-radius: 10px;
+            margin-bottom: 5px; transition: 0.3s; font-weight: 500;
+        }
+        .menu-link:hover, .menu-link.active { background: rgba(255,255,255,0.15); color: white; }
+        .menu-link i { font-size: 1.2rem; }
+
+        /* 2. MAIN CONTENT (STRUKTUR PDF POINT 4) */
+        .content { margin-left: 260px; padding: 30px; min-height: 100vh; }
+        
+        /* 3. HEADER (STRUKTUR PDF POINT 1) */
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; background: white; padding: 15px 25px;
+            border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        /* 4. STAT CARD (DASHBOARD) */
+        .stat-box {
+            background: white; border-radius: 20px; padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05); position: relative; overflow: hidden;
+            transition: transform 0.3s; border: 1px solid #e2e8f0;
+        }
+        .stat-box:hover { transform: translateY(-5px); border-color: #1e3a8a; }
+        .stat-icon { position: absolute; right: -10px; bottom: -10px; font-size: 6rem; opacity: 0.1; color: #1e3a8a; }
+
+        /* 5. TABLE */
+        .card-table { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .table thead th { background: #f8fafc; color: #64748b; font-weight: 700; border: none; padding: 15px; }
+        .table tbody td { vertical-align: middle; padding: 15px; border-bottom: 1px solid #f1f5f9; }
+        .book-cover { width: 45px; height: 65px; object-fit: cover; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar { width: 70px; padding: 15px 10px; }
+            .sidebar span, .brand span { display: none; }
+            .content { margin-left: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <a href="#" class="brand">
+            <i class="bi bi-motherboard-fill"></i> <span>ADMIN FILKOM</span>
+        </a>
+        <a href="#" class="menu-link active"><i class="bi bi-grid-fill"></i> <span>Dashboard</span></a>
+        <a href="/buku/tambah" class="menu-link"><i class="bi bi-plus-square-fill"></i> <span>Input Buku</span></a>
+        <a href="#" class="menu-link"><i class="bi bi-people-fill"></i> <span>Data Mahasiswa</span></a>
+        <a href="#" class="menu-link"><i class="bi bi-gear-fill"></i> <span>Pengaturan</span></a>
+        <div style="margin-top: auto;">
+            <a href="/logout" class="menu-link text-danger bg-white bg-opacity-10"><i class="bi bi-box-arrow-left"></i> <span>Keluar</span></a>
+        </div>
+    </div>
+
+    <div class="content">
+        
+        <div class="top-bar">
+            <div>
+                <h4 class="fw-bold m-0 text-dark">Dashboard Pustaka</h4>
+                <small class="text-muted">Selamat datang, Admin</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-light p-2 rounded-circle"><i class="bi bi-bell-fill text-secondary"></i></div>
+                <img src="https://ui-avatars.com/api/?name=Admin+UDB&background=1e3a8a&color=fff" class="rounded-circle" width="40" alt="Admin">
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-box">
+                    <h6 class="text-secondary fw-bold mb-1">Total Koleksi</h6>
+                    <h1 class="fw-bold text-primary mb-0"><?= count($buku); ?></h1>
+                    <small class="text-muted">Judul Buku</small>
+                    <i class="bi bi-book stat-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box">
+                    <h6 class="text-secondary fw-bold mb-1">Total Stok</h6>
+                    <h1 class="fw-bold text-success mb-0">
+                        <?php $total = 0; foreach($buku as $b) $total += $b['stok']; echo $total; ?>
+                    </h1>
+                    <small class="text-muted">Unit Tersedia</small>
+                    <i class="bi bi-box-seam stat-icon text-success"></i>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-box bg-primary text-white border-0">
+                    <h6 class="text-white-50 fw-bold mb-1">Aksi Cepat</h6>
+                    <a href="/buku/tambah" class="btn btn-light text-primary fw-bold w-100 mt-2 shadow-sm">
+                        <i class="bi bi-plus-lg me-2"></i> Tambah Buku Baru
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-table">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold m-0">Database Buku</h5>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3"><i class="bi bi-printer me-2"></i>Cetak Laporan</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Cover</th>
+                            <th>Jurusan (Prodi)</th>
+                            <th>Detail Buku</th>
+                            <th class="text-center">Stok</th>
+                            <th class="text-center">Opsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach($buku as $b): ?>
+                        <tr>
+                            <td><img src="/img/<?= $b['sampul'] ?>" class="book-cover" alt="img"></td>
+                            <td>
+                                <?php 
+                                    $map = [
+                                        '1' => ['TI - S1', 'bg-primary'],
+                                        '2' => ['SI - S1', 'bg-info'],
+                                        '3' => ['TRPL - D4', 'bg-warning text-dark'],
+                                        '4' => ['TK - D3', 'bg-secondary']
+                                    ];
+                                    $p = isset($map[$b['id_kategori']]) ? $map[$b['id_kategori']] : ['UMUM', 'bg-secondary'];
+                                ?>
+                                <span class="badge <?= $p[1] ?> rounded-pill fw-normal px-3"><?= $p[0] ?></span>
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark"><?= $b['judul'] ?></div>
+                                <small class="text-muted"><i class="bi bi-pen me-1"></i><?= $b['pengarang'] ?></small>
+                            </td>
+                            <td class="text-center">
+                                <span class="fw-bold <?= $b['stok'] > 0 ? 'text-success' : 'text-danger' ?>"><?= $b['stok'] ?></span>
+                            </td>
+                            <td class="text-center">
+                                <a href="#" class="btn btn-light btn-sm text-primary rounded-circle"><i class="bi bi-pencil-square"></i></a>
+                                <a href="#" class="btn btn-light btn-sm text-danger rounded-circle" onclick="return confirm('Hapus?')"><i class="bi bi-trash-fill"></i></a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="text-center mt-5 text-muted small">
+            &copy; [cite_start]2025 Fakultas Ilmu Komputer - Universitas Duta Bangsa Surakarta [cite: 7]
+        </div>
+
+    </div>
+
+</body>
+</html>
